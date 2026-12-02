@@ -1,22 +1,15 @@
+import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
 import { GastosProvider } from './context/GastosContext';
+import AppStack from './navigation/AppStack';
 
 export default function App() {
   return (
     <GastosProvider>
-      <View style={styles.container}>
-        <Text>Controle de Gastos</Text>
-        <StatusBar style="auto" />
-      </View>
+      <NavigationContainer>
+        <AppStack />
+        <StatusBar style="light" />
+      </NavigationContainer>
     </GastosProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

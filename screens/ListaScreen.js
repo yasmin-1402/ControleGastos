@@ -1,0 +1,69 @@
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useGastos } from '../context/GastosContext';
+import GastoItem from '../components/GastoItem';
+import { formatarValor } from '../util/formatar';
+import { cores } from '../util/cores';
+
+export default function ListaScreen() {
+  const { gastos } = useGastos();
+
+  const total = gastos.reduce((soma, gasto) => soma + gasto.valor, 0);
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.resumo}>
+        <Text style={styles.resumoTitulo}>Total gasto</Text>
+        <Text style={styles.resumoValor}>{formatarValor(total)}</Text>
+        <Text style={styles.resumoQuantidade}>
+          {gastos.length} {gastos.length === 1 ? 'gasto cadastrado' : 'gastos cadastrados'}
+        </Text>
+      </View>
+
+      <FlatList
+        data={gastos}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => <GastoItem gasto={item} />}
+        contentContainerStyle={styles.lista}
+        ListEmptyComponent={
+          <Text style={styles.vazio}>
+            Nenhum gasto ainda.
+          </Text>
+        }
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: cores.fundo,
+  },
+  resumo: {
+    backgroundColor: cores.principal,
+    padding: 20,
+    alignItems: 'center',
+  },
+  resumoTitulo: {
+    color: cores.branco,
+    fontSize: 14,
+  },
+  resumoValor: {
+    color: cores.branco,
+    fontSize: 32,
+    fontWeight: 'bold',
+  },
+  resumoQuantidade: {
+    color: cores.branco,
+    fontSize: 13,
+  },
+  lista: {
+    padding: 12,
+  },
+  vazio: {
+    textAlign: 'center',
+    color: cores.cinza,
+    fontSize: 16,
+    marginTop: 40,
+  },
+});
