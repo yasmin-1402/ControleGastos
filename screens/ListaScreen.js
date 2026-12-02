@@ -1,12 +1,23 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useGastos } from '../context/GastosContext';
 import GastoItem from '../components/GastoItem';
+import Carregando from '../components/Carregando';
+import MensagemErro from '../components/MensagemErro';
 import Botao from '../components/Botao';
 import { formatarValor } from '../util/formatar';
 import { cores } from '../util/cores';
 
 export default function ListaScreen({ navigation }) {
-  const { gastos } = useGastos();
+  const { gastos, carregando, erro, carregarGastos } = useGastos();
+
+  // só mostra a tela cheia de carregando na primeira vez (lista vazia)
+  if (carregando && gastos.length === 0) {
+    return <Carregando mensagem="Buscando seus gastos..." />;
+  }
+
+  if (erro) {
+    return <MensagemErro mensagem={erro} onTentarDeNovo={carregarGastos} />;
+  }
 
   const total = gastos.reduce((soma, gasto) => soma + gasto.valor, 0);
 
@@ -30,6 +41,8 @@ export default function ListaScreen({ navigation }) {
           />
         )}
         contentContainerStyle={styles.lista}
+        refreshing={carregando}
+        onRefresh={carregarGastos}
         ListEmptyComponent={
           <Text style={styles.vazio}>
             Nenhum gasto ainda. Toque em "Novo gasto" para cadastrar o primeiro.
