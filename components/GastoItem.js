@@ -1,10 +1,13 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { formatarData, formatarValor } from '../util/formatar';
 import { cores } from '../util/cores';
 
-export default function GastoItem({ gasto }) {
+export default function GastoItem({ gasto, onPress }) {
   return (
-    <View style={styles.item}>
+    <Pressable
+      style={({ pressed }) => [styles.item, pressed && styles.pressionado]}
+      onPress={onPress}
+    >
       <View style={styles.esquerda}>
         <Text style={styles.descricao}>{gasto.descricao}</Text>
         <Text style={styles.info}>
@@ -12,7 +15,7 @@ export default function GastoItem({ gasto }) {
         </Text>
       </View>
       <Text style={styles.valor}>{formatarValor(gasto.valor)}</Text>
-    </View>
+    </Pressable>
   );
 }
 
@@ -26,6 +29,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderLeftWidth: 4,
     borderLeftColor: cores.principal,
+  },
+  pressionado: {
+    opacity: 0.6,
   },
   esquerda: {
     flex: 1,

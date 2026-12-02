@@ -23,7 +23,12 @@ export default function ListaScreen({ navigation }) {
       <FlatList
         data={gastos}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <GastoItem gasto={item} />}
+        renderItem={({ item }) => (
+          <GastoItem
+            gasto={item}
+            onPress={() => navigation.navigate('Detalhe', { id: item.id })}
+          />
+        )}
         contentContainerStyle={styles.lista}
         ListEmptyComponent={
           <Text style={styles.vazio}>
