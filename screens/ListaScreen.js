@@ -1,10 +1,11 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useGastos } from '../context/GastosContext';
 import GastoItem from '../components/GastoItem';
+import Botao from '../components/Botao';
 import { formatarValor } from '../util/formatar';
 import { cores } from '../util/cores';
 
-export default function ListaScreen() {
+export default function ListaScreen({ navigation }) {
   const { gastos } = useGastos();
 
   const total = gastos.reduce((soma, gasto) => soma + gasto.valor, 0);
@@ -26,10 +27,14 @@ export default function ListaScreen() {
         contentContainerStyle={styles.lista}
         ListEmptyComponent={
           <Text style={styles.vazio}>
-            Nenhum gasto ainda.
+            Nenhum gasto ainda. Toque em "Novo gasto" para cadastrar o primeiro.
           </Text>
         }
       />
+
+      <View style={styles.rodape}>
+        <Botao titulo="+ Novo gasto" onPress={() => navigation.navigate('Cadastro')} />
+      </View>
     </View>
   );
 }
@@ -65,5 +70,9 @@ const styles = StyleSheet.create({
     color: cores.cinza,
     fontSize: 16,
     marginTop: 40,
+  },
+  rodape: {
+    padding: 12,
+    backgroundColor: cores.branco,
   },
 });
